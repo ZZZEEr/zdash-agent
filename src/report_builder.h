@@ -7,7 +7,7 @@
 #include "collector_disk.h"
 #include "collector_net.h"
 
-#define REPORT_BUF_SIZE 4096
+#define REPORT_BUF_SIZE 16384
 
 int build_report_json(char *buf, int buf_size,
                       const host_info_t *host,
