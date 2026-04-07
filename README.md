@@ -25,7 +25,8 @@
 ## 快速安装
 
 ```bash
-curl -fsSL https://your-server.com/install.sh | sh -s -- --server http://YOUR_SERVER:8850
+# 替换成你的实际 GitHub 用户名和 Server 地址
+curl -fsSL https://github.com/ZZZEEr/zdash-agent/releases/download/v0.1.0/install.sh | sh -s -- --server http://你的Server地址:8850
 ```
 
 ## Docker 部署
