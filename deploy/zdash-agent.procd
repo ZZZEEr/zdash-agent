@@ -1,42 +1,26 @@
 #!/bin/sh /etc/rc.common
-# ZDash Agent — OpenWrt procd init script
 
 START=99
 STOP=10
 USE_PROCD=1
 
-PROG=/usr/local/bin/zdash-agent
-ENV_FILE=/etc/zdash/env
-
 start_service() {
-    ZDASH_SERVER=""
-    ZDASH_INTERVAL=""
+    local server interval
+    server=""
+    interval="30"
 
-    if [ -f "$ENV_FILE" ]; then
-        . "$ENV_FILE"
+    if [ -f /etc/zdash/env ]; then
+        . /etc/zdash/env
+        [ -n "$ZDASH_SERVER" ] && server="$ZDASH_SERVER"
+        [ -n "$ZDASH_INTERVAL" ] && interval="$ZDASH_INTERVAL"
     fi
 
+    logger -t zdash-agent "Starting with server=$server interval=$interval"
+
     procd_open_instance
-    procd_set_param command "$PROG"
+    procd_set_param command /usr/local/bin/zdash-agent --server "$server" --interval "$interval"
     procd_set_param respawn 3600 10 0
     procd_set_param stdout 1
     procd_set_param stderr 1
-
-    if [ -n "$ZDASH_SERVER" ]; then
-        procd_set_param env ZDASH_SERVER="$ZDASH_SERVER"
-    fi
-    if [ -n "$ZDASH_INTERVAL" ]; then
-        procd_set_param env ZDASH_INTERVAL="$ZDASH_INTERVAL"
-    fi
-
     procd_close_instance
-}
-
-stop_service() {
-    :
-}
-
-reload_service() {
-    stop
-    start
 }
