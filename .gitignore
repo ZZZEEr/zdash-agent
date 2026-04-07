@@ -1,0 +1,17 @@
+# 编译产物
+build/
+*.o
+zdash-agent
+
+# 交叉编译工具链（很大，不提交）
+toolchains/
+
+# 编辑器临时文件
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# macOS
+.DS_Store

@@ -1,0 +1,24 @@
+[Unit]
+Description=ZDash Monitoring Agent
+Documentation=https://github.com/YOUR_USER/zdash
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/zdash/env
+ExecStart=/usr/local/bin/zdash-agent
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# 安全限制
+NoNewPrivileges=no
+ProtectSystem=strict
+ReadWritePaths=/etc/zdash
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,53 @@
+# ZDash Agent — Docker Compose 部署
+#
+# 用法：
+#   # 方式1：使用预编译镜像（推送到 Docker Hub 后）
+#   docker compose up -d
+#
+#   # 方式2：本地构建
+#   ./scripts/build-all.sh x86_64
+#   docker compose up -d --build
+#
+# 修改 Server 地址：编辑下方 ZDASH_SERVER
+
+services:
+  zdash-agent:
+    # 如果已推送到 Docker Hub，用下面这行：
+    # image: your-dockerhub-user/zdash-agent:latest
+    #
+    # 本地构建用下面这行：
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        ARCH: x86_64
+
+    container_name: zdash-agent
+    restart: always
+
+    environment:
+      # ★ 修改这里指向你的 ZDash Server ★
+      - ZDASH_SERVER=http://192.168.1.100:8850
+      - ZDASH_INTERVAL=30
+
+    volumes:
+      # Agent 需要读取宿主机的 /proc 和 /sys 获取监控数据
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      # 持久化 node_id（容器重建后保持同一 ID）
+      - zdash-data:/etc/zdash
+
+    # 需要 host 网络才能准确采集网卡信息
+    network_mode: host
+
+    # 需要特权读取 /proc（或者只给部分 cap）
+    # 精简方案用 cap_add，全功能用 privileged
+    privileged: false
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - no-new-privileges:false
+
+volumes:
+  zdash-data:
+    driver: local

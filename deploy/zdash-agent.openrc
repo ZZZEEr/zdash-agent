@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+
+name="zdash-agent"
+description="ZDash Monitoring Agent"
+command="/usr/local/bin/zdash-agent"
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/zdash-agent.log"
+error_log="/var/log/zdash-agent.log"
+
+depend() {
+    need net
+    after firewall
+}
+
+start_pre() {
+    if [ -f /etc/zdash/env ]; then
+        . /etc/zdash/env
+        export ZDASH_SERVER ZDASH_INTERVAL
+    fi
+}
