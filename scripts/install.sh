@@ -24,7 +24,7 @@ set -e
 VERSION="0.1.0"
 # GitHub Releases 下载基础 URL
 # 实际文件路径：${DOWNLOAD_BASE}/zdash-agent-${ARCH}
-DOWNLOAD_BASE="https://github.com/YOUR_USER/zdash/releases/download/v${VERSION}"
+DOWNLOAD_BASE="https://github.com/ZZZEEr/zdash-agent/releases/download/v${VERSION}"
 
 INSTALL_DIR="/usr/local/bin"
 BINARY_NAME="zdash-agent"
