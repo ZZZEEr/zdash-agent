@@ -72,9 +72,9 @@ Environment variables:
 
 ```bash
 # 保留配置
-curl -fsSL https://your-server.com/uninstall.sh | sh
+curl -fsSL https://github.com/ZZZEEr/zdash-agent/releases/download/v0.1.0/uninstall.sh | sh
 # 完全删除
-curl -fsSL https://your-server.com/uninstall.sh | sh -s -- --purge
+curl -fsSL https://github.com/ZZZEEr/zdash-agent/releases/download/v0.1.0/uninstall.sh | sh -s -- --purge
 ```
 
 ## 项目结构
